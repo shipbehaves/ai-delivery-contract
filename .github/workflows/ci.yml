@@ -1,0 +1,23 @@
+name: gate
+
+# Governance as code: the same gate that runs locally (`make gate`) runs on every push and pull request.
+# A change that weakens grounding, lets an injection through, leaks personal data, or introduces a fairness
+# disparity makes this job fail, so it cannot merge. That is the whole point: governance enforced like code.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: unit tests (free, no model or network)
+        run: make test
+      - name: governance-as-code gate (pre-registered thresholds, incl. fairness)
+        run: make gate
