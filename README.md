@@ -2,6 +2,9 @@
 
 An industry-neutral reference for taking an AI solution from data to compliant production and ongoing management.
 
+**▶ Interactive overview: https://shipbehaves.github.io/ai-delivery-contract/** — explore the lifecycle and
+watch a fairness check block a biased change, no code required.
+
 **The thesis:** AI value is a lifecycle property, not a model property. It is created or destroyed at every
 stage from data to decommission, and governance is the thread that runs through all of it, not a gate at the
 end. The model is the easy, replaceable part. The contract around it is the product.
