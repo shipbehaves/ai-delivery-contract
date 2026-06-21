@@ -25,7 +25,7 @@ flowchart LR
     G4["human oversight<br/>approve / override / stop"]
   end
   A["A. DISCOVER & SCOPE<br/><br/>opportunity + timing<br/>process fit<br/>data suitability"]
-  B["B. DECIDE & SPECIFY<br/><br/>prioritize + business case<br/>requirements / PRD"]
+  B["B. DECIDE & SPECIFY<br/><br/>prioritise + business case<br/>requirements / PRD"]
   C["C. BUILD<br/><br/>delivery engine<br/>build-craft<br/>quality + eval gate<br/>risk register"]
   D["D. RUN & SUSTAIN<br/><br/>the runtime system<br/>deploy + release<br/>observe<br/>enable + support<br/>decommission"]
   SPINE -.governs.-> A
@@ -78,7 +78,7 @@ data can carry the weight. Three questions, in order:
 
 *Choose what to build first, justify it, and specify it precisely enough to build and to test.*
 
-- **Prioritize and justify.** Score candidates on two lenses and reconcile them: value-versus-effort, and
+- **Prioritise and justify.** Score candidates on two lenses and reconcile them: value-versus-effort, and
   impact-times-confidence-over-effort. Fund a phased roadmap (quick wins, then strategic bets, then scale),
   and treat *defer* and *eliminate* as first-class, auditable outcomes. The business case is whole-life:
   build cost is a fraction of run cost. Build once, run forever.
@@ -270,7 +270,7 @@ A reference earns trust by naming what goes wrong and which control owns it.
 ## What this is not
 
 Not a platform, not a product, not anyone's internal system. It is a reference design plus one runnable gate,
-built on public frameworks (named and attributed in [`FRAMEWORKS.md`](./FRAMEWORKS.md)) and synthesized into
+built on public frameworks (named and attributed in [`FRAMEWORKS.md`](./FRAMEWORKS.md)) and synthesised into
 one opinionated contract. The contribution is the conjunction: the whole lifecycle held in one voice, with
 governance as the through-line, the runtime drawn as one band rather than the whole story, and one idea
 (governance as code, including fairness) made concrete enough to run.

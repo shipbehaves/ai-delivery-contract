@@ -39,10 +39,10 @@ organisation's internal or proprietary adaptation of these ideas.
 
 | Framework | Canonical source | Used here for |
 |---|---|---|
-| Value vs Effort matrix | established prioritization method | first-pass triage |
-| ICE scoring | established prioritization method | impact-times-confidence-over-effort reconciliation |
+| Value vs Effort matrix | established prioritisation method | first-pass triage |
+| ICE scoring | established prioritisation method | impact-times-confidence-over-effort reconciliation |
 | MoSCoW | DSDM | must/should/could/won't scoping |
-| RICE, WSJF | established prioritization methods (heavier variants) | named as the next step up from ICE |
+| RICE, WSJF | established prioritisation methods (heavier variants) | named as the next step up from ICE |
 | Model Cards | Mitchell et al. (2019) | a first-class artifact promoted into the requirements spec |
 
 ## Build (delivery, quality, risk)

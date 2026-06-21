@@ -2,7 +2,7 @@
 
 A reusable assessment for the first delivery band, [Discover & Scope](../docs/bands/discover-scope.md). Use it before any budget is committed and before any model is chosen. It answers one question with evidence: is the data fit to carry the weight this system will put on it?
 
-The thesis behind this file: most failures attributed to models are really failures of data, asked about too late. A capable model on top of unfit data produces confident nonsense. So the data assessment is a gate, not a formality, and it has two thresholds, not one: a lower bar to start building, and a higher bar to run in production. Clearing the first does not clear the second.
+The thesis behind this file: many failures attributed to models are really failures of data, asked about too late. A capable model on top of unfit data produces confident nonsense. So the data assessment is a gate, not a formality, and it has two thresholds, not one: a lower bar to start building, and a higher bar to run in production. Clearing the first does not clear the second.
 
 This is a synthesis built on public sources. The readiness ladder generalises the idea of staged data maturity (Lawrence, "Data Readiness Levels", arXiv:1705.02245). The six quality dimensions are the long-established data-management dimensions in common public use. The governance criteria map to the public instruments named in [`FRAMEWORKS.md`](../FRAMEWORKS.md): NIST AI RMF, ISO/IEC 42001 and 23894, the EU AI Act, and GDPR for de-identification and lawful basis.
 

@@ -2,18 +2,18 @@
 
 *Choose what to build first, justify it against the whole life of the system, and specify it precisely enough to build and to test.*
 
-This band sits between a passed reality check (Band A) and a funded build (Band C). It is where most AI portfolios quietly fail: not because the wrong model was chosen, but because the case for building was never made at the altitude that survives contact with production cost, and because the requirements were never written in a form you could fail. This document expands the "B. Decide & Specify" section of [`THE-CONTRACT.md`](../../THE-CONTRACT.md).
+This band sits between a passed reality check (Band A) and a funded build (Band C). It is where AI portfolios commonly fail: not because the wrong model was chosen, but because the case for building was never made at the altitude that survives contact with production cost, and because the requirements were never written in a form you could fail. This document expands the "B. Decide & Specify" section of [`THE-CONTRACT.md`](../../THE-CONTRACT.md).
 
-## 1. Prioritize, and make the call auditable
+## 1. Prioritise, and make the call auditable
 
-You will always have more candidate use cases than you can fund. Prioritization is the act of spending attention deliberately rather than by whoever lobbied last.
+You will always have more candidate use cases than you can fund. Prioritisation is the act of spending attention deliberately rather than by whoever lobbied last.
 
 Use two lenses, and reconcile them rather than picking one.
 
 - **Value versus effort.** A 2x2 that sorts candidates into quick wins (high value, low effort), strategic bets (high value, high effort), fill-ins (low value, low effort), and the things you should not do (low value, high effort). It is fast and legible to a steering group.
 - **Impact times confidence, over effort.** The same intuition made arithmetic: a candidate's expected value is its impact discounted by how sure you are it will land, divided by what it costs to find out. This lens is honest about uncertainty in a way the quadrant is not, because it forces a confidence number onto the table.
 
-Run both. When they disagree, the disagreement is the finding. A use case that looks like a quick win on the quadrant but scores low on confidence is telling you that you do not yet understand the effort, which is itself a prioritization signal. Heavier portfolio methods (MoSCoW, RICE, WSJF) are compatible refinements, not replacements; the two-lens reconciliation is the floor.
+Run both. When they disagree, the disagreement is the finding. A use case that looks like a quick win on the quadrant but scores low on confidence is telling you that you do not yet understand the effort, which is itself a prioritisation signal. Heavier portfolio methods (MoSCoW, RICE, WSJF) are compatible refinements, not replacements; the two-lens reconciliation is the floor.
 
 Two outcomes are first-class, auditable results, not failures to record quietly:
 

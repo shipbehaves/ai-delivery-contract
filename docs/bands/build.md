@@ -26,7 +26,7 @@ and how much," not a Gantt chart that is wrong by the second sprint.
 ## Build-craft is a supporting toolkit, not the spine
 
 How the behaviour is actually constructed (prompting, retrieval, tool use, fine-tuning) is real engineering.
-But in this reference it is a supporting toolkit, not the organizing idea. It feeds three things: the spec
+But in this reference it is a supporting toolkit, not the organising idea. It feeds three things: the spec
 (what good looks like), the eval gate below (the acceptance categories), and runtime governance (decoding
 settings as a reliability and cost lever). Treat the model as the replaceable box and spend your design
 budget on the contract around it.
@@ -42,7 +42,7 @@ mechanism is an **eval gate wired into CI**:
 - scored **per category**, not as one averaged number that hides a regression,
 - and run in CI so a change that drops any category below its bar **cannot merge**.
 
-This is the industry-neutral generalization of the same idea in the regulated runtime worked-example. The
+This is the industry-neutral generalisation of the same idea in the regulated runtime worked-example. The
 difference here is that one of the categories is **fairness**, because in a neutral lifecycle the most
 universal governance failure is not a leaked secret, it is a system that quietly treats groups differently.
 

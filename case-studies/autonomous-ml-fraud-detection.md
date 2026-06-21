@@ -35,7 +35,7 @@ named up front. **Owner:** the head of fraud operations.
 
 ## B. Decide & Specify
 
-**Prioritize.** High value, high risk. It is funded as a strategic bet, not a quick win, with the false-
+**Prioritise.** High value, high risk. It is funded as a strategic bet, not a quick win, with the false-
 positive cost modelled in the business case (a blocked legitimate customer is a real cost, sometimes a lost
 one). Whole-life cost is dominated by run: continuous retraining against drift, monitoring, and an appeals
 operation.
@@ -121,4 +121,4 @@ model.
 
 The advisory system put its weight on Build (fairness in the eval gate) and adoption (anti-rubber-stamp). The
 autonomous system puts its weight on Run & Sustain (oversight by design, kill switch, drift). Same contract,
-different center of gravity, because value and harm are created at different stages for the two systems.
+different centre of gravity, because value and harm are created at different stages for the two systems.

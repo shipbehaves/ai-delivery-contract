@@ -39,7 +39,7 @@ function.
 
 ## B. Decide & Specify
 
-**Prioritize.** Against other candidate projects this scores as a quick win with a real strategic risk
+**Prioritise.** Against other candidate projects this scores as a quick win with a real strategic risk
 attached (fairness exposure), so it is funded with that risk named, not buried. Whole-life cost is honest:
 the build is small, but the run cost (monitoring, periodic fairness review, support) is ongoing and budgeted.
 

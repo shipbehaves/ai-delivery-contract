@@ -6,7 +6,7 @@ read these and the one-page contract in [`THE-CONTRACT.md`](./THE-CONTRACT.md).
 ### 1. AI value is a lifecycle property, not a model property.
 
 Value is created or destroyed at every stage from data to decommission. A brilliant model on top of unfit
-data, a broken process, or no adoption plan produces nothing. Optimize the lifecycle, not the checkpoint.
+data, a broken process, or no adoption plan produces nothing. Optimise the lifecycle, not the checkpoint.
 
 ### 2. The model is the easy part; the contract around it is the product.
 

@@ -4,7 +4,7 @@
 
 This is the cheapest place to kill a bad AI idea, and the most expensive place to skip. Most of the failures later blamed on a model are really failures that happened here: nobody asked whether the problem was real, whether the process was ready, or whether the data could carry the weight. The band answers three questions, in order, and refuses to let the model choice jump the queue. The model is chosen last, after the problem, the process, and the data have each earned a yes.
 
-This chapter expands the "A. Discover & Scope" section of [`THE-CONTRACT.md`](../../THE-CONTRACT.md) into working method. Each part names the public framework behind it so the line between borrowed and synthesized stays clear.
+This chapter expands the "A. Discover & Scope" section of [`THE-CONTRACT.md`](../../THE-CONTRACT.md) into working method. Each part names the public framework behind it so the line between borrowed and synthesised stays clear.
 
 ## 1. Opportunity and timing: is this worth doing, and is now the time?
 
@@ -41,7 +41,7 @@ Only the *automate* and *augment* verdicts are candidates for AI, and *augment* 
 
 ## 3. Data suitability: is the data fit, and who owns it?
 
-Data, not models, is the dominant source of AI failure, and unfit data discovered late is the most expensive class of late discovery. Two checks plus one most teams forget.
+In practice, data, not models, is the most common source of AI failure, and unfit data discovered late is the most expensive class of late discovery. Two checks plus one most teams forget.
 
 **Score readiness on a ladder.** Use a graded readiness ladder, in the spirit of Neil Lawrence's public Data Readiness Levels (2017): from "data is asserted to exist somewhere" at the bottom, through "data is accessible, documented, and understood," up to "data is validated and fit for production use." The ladder turns a binary, optimistic "we have the data" into an honest position on a scale, with a named threshold the work must clear before it passes the gate.
 

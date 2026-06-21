@@ -14,10 +14,10 @@ This reference draws that contract for the whole delivery lifecycle, as four ban
 running across all of them:
 
 ```
-GOVERNANCE & TRUSTWORTHY-AI SPINE   (register . maturity . evidence-or-it-didn't-happen . jurisdiction slot)
+GOVERNANCE & TRUSTWORTHY-AI SPINE   (register . evidence-or-it-didn't-happen . jurisdiction slot . human oversight)
 =================================================================================================
   DISCOVER & SCOPE  ->  DECIDE & SPECIFY  ->  BUILD  ->  RUN & SUSTAIN
-  (opportunity,          (prioritize,          (deliver,    (the runtime system, deploy,
+  (opportunity,          (prioritise,          (deliver,    (the runtime system, deploy,
    process, data          business case,        eval gate,   observe, enable, decommission)
    suitability)           requirements/PRD)     risk)
 ```
@@ -59,7 +59,7 @@ the industry-neutral umbrella; that one is one sector's runtime instantiation.
 ## What this is not
 
 Not a platform, not a product, not anyone's internal system. It is a reference design plus a minimal runnable
-gate, built on public frameworks (named in [`FRAMEWORKS.md`](./FRAMEWORKS.md)) and synthesized into one
+gate, built on public frameworks (named in [`FRAMEWORKS.md`](./FRAMEWORKS.md)) and synthesised into one
 opinionated contract. The contribution is the conjunction: the whole lifecycle held in one voice, with
 governance as the through-line and one idea (governance as code) made concrete enough to run.
 
