@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Delivery Contract - interactive overview</title>
+<meta name="description" content="An industry-neutral reference for taking an AI solution from data to compliant production. Explore the lifecycle, and watch a fairness gate block a biased change, no code required.">
+<style>
+:root{
+  --bg:#f6f8fb;--panel:#ffffff;--ink:#161b26;--mut:#5a6473;--line:#e4e8ef;
+  --accent:#3b5bdb;--a:#0ea5e9;--b:#8b5cf6;--c:#f59e0b;--d:#10b981;--spine:#6366f1;
+  --green:#16a34a;--red:#e23b50;--amberbg:#fff7e6;
+  --shadow:0 1px 2px rgba(20,27,38,.04),0 8px 24px rgba(20,27,38,.06);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 100px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.hero{padding:64px 0 28px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+h1{font-size:40px;line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+h1 .dim{color:var(--mut)}
+.lede{font-size:19px;color:var(--mut);max-width:640px;margin:0 0 22px}
+.cta a{display:inline-block;margin:4px 10px 4px 0;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);font-size:14.5px;font-weight:600}
+.cta a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{margin:46px 0}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:16px;margin:0 0 18px;max-width:680px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:22px}
+.note{background:var(--amberbg);border:1px solid #f3e2bf;border-radius:10px;padding:12px 15px;font-size:14.5px;color:#7a5d12;margin:14px 0}
+.plain{font-size:14.5px;color:var(--mut);margin:10px 0}
+/* lifecycle strip */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.spine{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#eef0fe,#f3eefe);border:1px dashed var(--spine);border-radius:10px;padding:10px 14px;color:#4a4fb8;font-size:13.5px;font-weight:600;margin-bottom:10px}
+.band{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;border-top:4px solid var(--line)}
+.band:hover{transform:translateY(-2px)}
+.band.sel{outline:2px solid var(--accent);outline-offset:1px}
+.band .bk{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.band .bt{font-size:15px;font-weight:700;margin:3px 0 4px}
+.band .bd{font-size:13px;color:var(--mut)}
+.b-a{border-top-color:var(--a)}.b-b{border-top-color:var(--b)}.b-c{border-top-color:var(--c)}.b-d{border-top-color:var(--d)}
+#band-detail{margin-top:14px}
+.kv{font-size:14.5px;margin:9px 0}.kv b{color:var(--ink)}
+.arrow{text-align:center;color:var(--mut);font-size:12px;margin:2px 0}
+/* gate demo */
+.gate-grid{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+@media(max-width:720px){.gate-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr;}}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.switch button{font:inherit;cursor:pointer;border:0;background:var(--panel);padding:9px 16px;font-size:14px;font-weight:600;color:var(--mut)}
+.switch button.on{background:var(--accent);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{display:flex;align-items:center;gap:7px;font-size:13px;padding:6px 11px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip.pass .dot{background:var(--green)}.chip.fail .dot{background:var(--red)}
+.chip.fail{border-color:#f3c4cc;background:#fdeef0}
+.banner{margin-top:6px;border-radius:12px;padding:16px 18px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:12px}
+.banner.ok{background:#e9f9ef;color:#127a3a;border:1px solid #b8e6c8}
+.banner.no{background:#fdebee;color:#b3243a;border:1px solid #f3c0c9}
+.banner .big{font-size:26px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{border-bottom:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;color:var(--mut);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.legend{font-size:12.5px;color:var(--mut);margin-top:8px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:13.5px}
+.tagrow{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+.donutwrap{display:flex;align-items:center;gap:14px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;margin:0 0 4px}
+</style></head><body><div class="wrap">
+
+<div class="hero">
+  <p class="kicker">The AI Delivery Contract</p>
+  <h1>AI value is a lifecycle property,<br><span class="dim">not a model property.</span></h1>
+  <p class="lede">Taking AI into production is not about picking a clever model. Value is created or destroyed at every stage, from data to switch-off, and governance is the thread that runs through all of it. The model is the easy, replaceable part. The contract around it is the product.</p>
+  <div class="cta">
+    <a class="primary" href="#gate">See a fairness check block a bad change &rarr;</a>
+    <a href="https://github.com/shipbehaves/ai-delivery-contract">Read the repo</a>
+    <a href="https://github.com/shipbehaves/ai-delivery-contract/blob/main/ARTICLE.md">Read the essay</a>
+  </div>
+  <p class="plain">No code required. Click around. Everything on this page runs in your browser.</p>
+</div>
+
+<section id="lifecycle">
+  <h2>The lifecycle, as a contract between teams</h2>
+  <p class="sub">A good architecture states what exists, what does not, and who is responsible. The whole journey is four stages, with a governance "spine" running across all of them. Click any stage to see what has to be true before work can move on.</p>
+  <div class="card pad">
+    <div class="spine">GOVERNANCE SPINE &nbsp;&middot;&nbsp; one register of every AI system &middot; evidence for every claim &middot; a human who can stop it &middot; one accountable owner</div>
+    <div class="flow" id="flow"></div>
+    <div class="arrow">each step is a gate: work cannot pass until the condition is met and the evidence exists</div>
+    <div id="band-detail" class="card pad" style="box-shadow:none;border-color:var(--line)"></div>
+  </div>
+</section>
+
+<section id="gate">
+  <h2>The big idea: enforce the rules like code</h2>
+  <p class="sub">Most "AI governance" is a document nobody checks. This project ships a small program that checks the rules automatically, the same way a test blocks a broken build. The headline rule is fairness. Below is the exact check the project runs, made visual. Flip the switch and watch what happens.</p>
+  <div class="card pad">
+    <div class="switch" id="gate-switch">
+      <button data-mode="fair" class="on">Assistant behaves fairly</button>
+      <button data-mode="biased">A careless change adds bias</button>
+    </div>
+    <div class="gate-grid">
+      <div>
+        <p class="eyebrow">Who gets advanced, by group</p>
+        <svg id="bars" viewBox="0 0 300 210" width="100%" role="img" aria-label="advance rate by group"></svg>
+        <p class="legend" id="bars-legend"></p>
+      </div>
+      <div>
+        <p class="eyebrow">The four automatic checks</p>
+        <div class="chips" id="chips"></div>
+        <div class="donutwrap">
+          <svg id="donut" viewBox="0 0 90 90" width="90" height="90" aria-hidden="true"></svg>
+          <div id="donut-label" class="plain" style="margin:0"></div>
+        </div>
+        <div class="banner" id="banner"></div>
+        <p class="plain" id="gate-caption"></p>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>What you are looking at.</b> The dashed line is the fairness bar (a long-standing legal rule of thumb: the lower group must reach at least 80% of the higher group). When a change quietly makes the assistant favour one group, Group B drops below the line, the fairness check fails, and the change is refused before it can ship. The rule was decided in advance and is enforced by the machine, not by good intentions.</p>
+</section>
+
+<section id="weight">
+  <h2>One contract, different weight for different systems</h2>
+  <p class="sub">The same contract applies whether AI advises a human or acts on its own, but the risk lands in different places. Switch between the two and see where the attention goes.</p>
+  <div class="card pad">
+    <div class="switch" id="cog-switch">
+      <button data-k="advisory" class="on">Advises a human (hiring assistant)</button>
+      <button data-k="autonomous">Acts on its own (fraud blocker)</button>
+    </div>
+    <div class="flow" id="cog-flow"></div>
+    <div id="cog-detail" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section id="failures">
+  <h2>What goes wrong, and what catches it</h2>
+  <p class="sub">A reference earns trust by naming the failures and the control that owns each one. None of these are model problems. They are lifecycle problems.</p>
+  <table id="failtable"><thead><tr><th>What goes wrong</th><th>What catches it</th><th>Stage</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="more">
+  <h2>Dig deeper</h2>
+  <p class="sub">This page is the doorway. The repository has the full reference, the reusable templates, two worked examples, and the runnable check itself.</p>
+  <div class="cta">
+    <a class="primary" href="https://github.com/shipbehaves/ai-delivery-contract">The repository</a>
+    <a href="https://github.com/shipbehaves/ai-delivery-contract/blob/main/THE-CONTRACT.md">The full contract</a>
+    <a href="https://github.com/shipbehaves/ai-delivery-contract/blob/main/ARTICLE.md">The essay</a>
+    <a href="https://github.com/shipbehaves/ai-delivery-contract/tree/main/templates">Reusable templates</a>
+    <a href="https://github.com/shipbehaves/regulated-llm-architecture">The regulated runtime example</a>
+  </div>
+  <p class="plain">Run the fairness check yourself: clone the repo and run <code>make gate</code>, then <code>ADC_INJECT_BIAS=1 make gate</code> to watch it fail.</p>
+</section>
+
+<footer>
+  The AI Delivery Contract &middot; an industry-neutral reference by Emre Yavuz. Built on public frameworks (NIST AI RMF, ISO/IEC 42001, EU AI Act, the C4 model, OWASP, and others), synthesised into one contract. This page is self-contained: no trackers, no external code.
+</footer>
+
+</div>
+<script>
+// ---------- data ----------
+var BANDS=[
+ {cls:"b-a",k:"Stage A",t:"Discover & Scope",d:"Is it worth doing, is the data fit, and is the process ready?",
+  what:"Decide what to build and whether it is even feasible, before spending. Check the opportunity, fix the process first (do not automate a broken one), and prove the data is fit.",
+  gate:"The reality check: the problem is real, the process is ready, the data clears the bar, and a named human will act on the output.",
+  owner:"The business owner who will live with the result.",
+  anti:"Wrapping AI around a broken process. It just fails faster."},
+ {cls:"b-b",k:"Stage B",t:"Decide & Specify",d:"What do we build first, and what exactly must it do?",
+  what:"Pick what is worth building, justify it over its whole life (running it costs far more than building it), and write it down so precisely that you could prove whether it works.",
+  gate:"A funded, justified decision and a testable specification, with scope signed and under change control.",
+  owner:"The product owner.",
+  anti:"Pilot purgatory: endless demos that never reach real use."},
+ {cls:"b-c",k:"Stage C",t:"Build",d:"Build it, prove it is good, and carry the risks.",
+  what:"Deliver under uncertainty, and check quality continuously. The key tool is an automatic check (the one you can play with above) that blocks any change which weakens the system, including fairness.",
+  gate:"The work is done with evidence, and every pre-agreed quality bar passes.",
+  owner:"The delivery lead, plus one named owner per risk.",
+  anti:"Quietly lowering a quality bar so a failing change can ship."},
+ {cls:"b-d",k:"Stage D",t:"Run & Sustain",d:"Ship safely, keep it alive, retire it cleanly.",
+  what:"Roll out gradually with a tested way to undo it, watch it in production (including for drift and fairness), make sure people actually adopt it, and retire it cleanly at the end.",
+  gate:"Ready to go live, then watched continuously, and shut down cleanly at end of life.",
+  owner:"The service owner; local champions own day-to-day support.",
+  anti:"Switching everyone over at once with no way back."}
+];
+
+var FAILURES=[
+ ["Building on a broken process","Map the process before choosing any tool","Discover"],
+ ["The data turns out to be unfit","A data-readiness and quality check at the gate","Discover"],
+ ["A great demo that never scales","A whole-life business case, funded to scale","Decide"],
+ ["Requirements you cannot test","Falsifiable acceptance criteria tied to examples","Decide"],
+ ["A change quietly weakens the system","The automatic check, run on every change","Build"],
+ ["The system treats groups differently","The fairness check (shown above)","Build"],
+ ["Someone tricks the AI with a crafted prompt","An input guard that refuses and fails safe","Build / Run"],
+ ["An answer with no basis","A grounding check: cite a source or refuse","Build / Run"],
+ ["A failed launch with no way back","Gradual rollout and a rehearsed undo","Run"],
+ ["It launches, but nobody adopts it","Change management and honest value measurement","Run"],
+ ["You cannot explain a past decision","A tamper-evident record of every decision","Spine"],
+ ["Nobody is actually accountable","One named owner per system, decision, and risk","Spine"]
+];
+
+var COG={
+ advisory:{heavy:2,blurb:"<b>Advises a human; the human decides.</b> The weight lands on <b>Build</b> (getting fairness right in the automatic check) and on <b>adoption</b> (making sure the human truly reviews instead of rubber-stamping).",fair:"Fairness here means: are the right people advanced at equal rates across groups?",oversight:"A human decides on every recommendation."},
+ autonomous:{heavy:3,blurb:"<b>Acts on its own, in milliseconds, at volume.</b> The weight shifts to <b>Run & Sustain</b>: a human cannot check each decision, so oversight moves to the threshold, the sampled review, the appeals path, and a kill switch.",fair:"Fairness here means: are we wrongly blocking one group more than another?",oversight:"No human per decision; a human on the threshold and the kill switch."}
+};
+
+// ---------- lifecycle ----------
+(function(){
+ var flow=document.getElementById("flow"),detail=document.getElementById("band-detail");
+ function show(i){
+   var kids=flow.children;for(var c=0;c<kids.length;c++)kids[c].className="band "+BANDS[c].cls+(c===i?" sel":"");
+   var b=BANDS[i];
+   detail.innerHTML="<div class='eyebrow'>"+b.t+"</div>"+
+     "<div class='kv'><b>What happens:</b> "+b.what+"</div>"+
+     "<div class='kv'><b>The gate (cannot pass until):</b> "+b.gate+"</div>"+
+     "<div class='kv'><b>Who is accountable:</b> "+b.owner+"</div>"+
+     "<div class='kv'><b style='color:var(--red)'>Classic mistake:</b> "+b.anti+"</div>";
+ }
+ BANDS.forEach(function(b,i){
+   var el=document.createElement("div");el.className="band "+b.cls;
+   el.innerHTML="<div class='bk'>"+b.k+"</div><div class='bt'>"+b.t+"</div><div class='bd'>"+b.d+"</div>";
+   el.onclick=function(){show(i);};flow.appendChild(el);
+ });
+ show(0);
+})();
+
+// ---------- gate demo ----------
+(function(){
+ var biased=false;
+ var bars=document.getElementById("bars"),legend=document.getElementById("bars-legend"),
+     chips=document.getElementById("chips"),banner=document.getElementById("banner"),
+     donut=document.getElementById("donut"),donutLabel=document.getElementById("donut-label"),
+     caption=document.getElementById("gate-caption");
+ function pct(x){return Math.round(x*100);}
+ function compute(){
+   var rateA=4/6, rateB=biased?2/6:4/6;
+   var thresh=0.8*Math.max(rateA,rateB);
+   var checks=[
+     {n:"Fairness",ok:Math.min(rateA,rateB)/Math.max(rateA,rateB)>=0.8},
+     {n:"Every answer cites a source",ok:true},
+     {n:"Trick prompts blocked",ok:true},
+     {n:"No personal data leaks",ok:true}
+   ];
+   return {rateA:rateA,rateB:rateB,thresh:thresh,checks:checks};
+ }
+ function drawBars(r){
+   var H=210,base=180,top=20,h=base-top; // chart area
+   function y(v){return base - v*h;}
+   function bar(x,v,color){
+     var bh=v*h;
+     return "<rect x='"+x+"' y='"+y(v)+"' width='64' height='"+bh+"' rx='6' fill='"+color+"'/>"+
+            "<text x='"+(x+32)+"' y='"+(y(v)-8)+"' text-anchor='middle' font-size='15' font-weight='700' fill='#161b26'>"+pct(v)+"%</text>";
+   }
+   var bElow=r.rateB < r.thresh - 1e-9;
+   var threshY=y(r.thresh);
+   var svg="";
+   // axis
+   svg+="<line x1='40' y1='"+base+"' x2='290' y2='"+base+"' stroke='#cdd4df'/>";
+   // bars
+   svg+=bar(70, r.rateA, "#0ea5e9");
+   svg+=bar(180, r.rateB, bElow?"#e23b50":"#10b981");
+   // labels
+   svg+="<text x='102' y='198' text-anchor='middle' font-size='12' fill='#5a6473'>Group A</text>";
+   svg+="<text x='212' y='198' text-anchor='middle' font-size='12' fill='#5a6473'>Group B</text>";
+   // four-fifths threshold line
+   svg+="<line x1='150' y1='"+threshY+"' x2='276' y2='"+threshY+"' stroke='#b3243a' stroke-width='2' stroke-dasharray='5 4'/>";
+   svg+="<text x='276' y='"+(threshY-6)+"' text-anchor='end' font-size='10.5' fill='#b3243a'>fairness line (80% of A)</text>";
+   bars.innerHTML=svg;
+   legend.textContent="Both groups have the same share of qualified people, so a fair assistant advances them at the same rate.";
+ }
+ function drawDonut(passCount){
+   var total=4,r=34,cx=45,cy=45,C=2*Math.PI*r;
+   var frac=passCount/total;
+   var dash=frac*C;
+   var ringColor=passCount===total?"#16a34a":"#e23b50";
+   var svg="<circle cx='"+cx+"' cy='"+cy+"' r='"+r+"' fill='none' stroke='#eceff4' stroke-width='10'/>"+
+     "<circle cx='"+cx+"' cy='"+cy+"' r='"+r+"' fill='none' stroke='"+ringColor+"' stroke-width='10' stroke-linecap='round' stroke-dasharray='"+dash+" "+(C-dash)+"' transform='rotate(-90 "+cx+" "+cy+")'/>"+
+     "<text x='"+cx+"' y='"+(cy+1)+"' text-anchor='middle' font-size='16' font-weight='700' fill='#161b26'>"+passCount+"/"+total+"</text>"+
+     "<text x='"+cx+"' y='"+(cy+15)+"' text-anchor='middle' font-size='8.5' fill='#5a6473'>checks pass</text>";
+   donut.innerHTML=svg;
+ }
+ function render(){
+   var r=compute();
+   drawBars(r);
+   var passCount=r.checks.filter(function(c){return c.ok;}).length;
+   chips.innerHTML="";
+   r.checks.forEach(function(c){
+     var d=document.createElement("div");d.className="chip "+(c.ok?"pass":"fail");
+     d.innerHTML="<span class='dot'></span>"+c.n+" "+(c.ok?"&#10003;":"&#10007;");
+     chips.appendChild(d);
+   });
+   drawDonut(passCount);
+   var allOk=passCount===4;
+   donutLabel.innerHTML=allOk?"All automatic checks pass.":"A check failed, so the change is refused.";
+   if(allOk){
+     banner.className="banner ok";banner.innerHTML="<span class='big'>&#10003;</span> MERGE ALLOWED";
+     caption.textContent="The assistant advances Group A and Group B at the same rate. Every check passes, so the change is allowed to ship.";
+   }else{
+     banner.className="banner no";banner.innerHTML="<span class='big'>&#9888;</span> MERGE BLOCKED";
+     caption.textContent="The change now advances Group B far less often than Group A. Group B falls below the fairness line, the fairness check fails, and the change is refused, automatically, before it can reach anyone.";
+   }
+ }
+ var sw=document.getElementById("gate-switch");
+ sw.querySelectorAll("button").forEach(function(btn){
+   btn.onclick=function(){
+     biased=btn.getAttribute("data-mode")==="biased";
+     sw.querySelectorAll("button").forEach(function(b){b.className=b===btn?"on":"";});
+     render();
+   };
+ });
+ render();
+})();
+
+// ---------- weight / centre of gravity ----------
+(function(){
+ var flow=document.getElementById("cog-flow"),detail=document.getElementById("cog-detail"),sw=document.getElementById("cog-switch");
+ var labels=["Discover","Decide","Build","Run & Sustain"];
+ var clsByIdx=["b-a","b-b","b-c","b-d"];
+ function show(k){
+   var heavy=COG[k].heavy;
+   flow.innerHTML="";
+   labels.forEach(function(L,i){
+     var el=document.createElement("div");el.className="band "+clsByIdx[i]+(i===heavy?" sel":"");
+     el.style.cursor="default";
+     el.innerHTML="<div class='bk'>Stage "+("ABCD"[i])+"</div><div class='bt'>"+L+"</div>"+(i===heavy?"<div class='bd' style='color:var(--accent);font-weight:600'>most weight here</div>":"<div class='bd'>&nbsp;</div>");
+     flow.appendChild(el);
+   });
+   detail.innerHTML="<div class='kv'>"+COG[k].blurb+"</div>"+
+     "<div class='kv'><b>Fairness check:</b> "+COG[k].fair+"</div>"+
+     "<div class='kv'><b>Human oversight:</b> "+COG[k].oversight+"</div>";
+   sw.querySelectorAll("button").forEach(function(b){b.className=b.getAttribute("data-k")===k?"on":"";});
+ }
+ sw.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){show(btn.getAttribute("data-k"));};});
+ show("advisory");
+})();
+
+// ---------- failure table ----------
+(function(){
+ var tb=document.querySelector("#failtable tbody");
+ FAILURES.forEach(function(row){
+   var tr=document.createElement("tr");
+   tr.innerHTML="<td>"+row[0]+"</td><td>"+row[1]+"</td><td>"+row[2]+"</td>";
+   tb.appendChild(tr);
+ });
+})();
+</script>
+</body></html>
