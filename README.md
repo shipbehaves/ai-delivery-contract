@@ -28,6 +28,7 @@ owner. The full contract, the C4 diagram, and the failure-mode catalogue are in
 
 ## How to read this (layered)
 
+- **Prefer prose?** Read the essay: [`ARTICLE.md`](./ARTICLE.md). It is the whole argument in one narrative.
 - **Skimmer (decision-maker):** read the thesis above, [`PRINCIPLES.md`](./PRINCIPLES.md), and the one-page
   contract diagram in [`THE-CONTRACT.md`](./THE-CONTRACT.md).
 - **Practitioner:** add the per-band depth in [`docs/bands/`](./docs/bands/), the
