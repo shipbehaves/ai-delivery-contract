@@ -1,0 +1,6 @@
+[project]
+name = "ai-delivery-contract"
+version = "0.1.0"
+description = "An industry-neutral reference for taking an AI solution from data to compliant production and ongoing management: the lifecycle as a contract between teams, governance as the thread through every stage, and a runnable governance-as-code gate (including bias) that blocks a merge."
+requires-python = ">=3.11"
+dependencies = []
